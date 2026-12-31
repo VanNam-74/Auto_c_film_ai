@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+home/
+data/
+work/
+AI Film/
+__pycache__/
+*.pyc
+*.zip

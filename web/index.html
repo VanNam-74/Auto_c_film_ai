@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="token" content="__TOKEN__">
+<title>AI Film</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>AI Film <span id="project"></span></h1>
+  <div class="row">
+    <button id="main" class="primary" hidden></button>
+    <a class="btn" id="nav" href="#cai-dat">Cài đặt</a>
+  </div>
+</header>
+
+<main id="watch">
+  <ol class="steps" id="steps" aria-label="Tiến độ các bước"></ol>
+  <div id="banners" aria-live="polite"></div>
+  <div class="cols">
+    <section class="now">
+      <div><div class="muted" id="stepName"></div>
+      <span id="flowNote" class="chip" hidden></span><h2 id="headline"></h2><div id="sub" class="muted"></div></div>
+      <ol class="stages" id="stages" hidden></ol>
+      <div id="sources">
+        <h3>Tài liệu gửi kèm</h3>
+        <ul class="files" id="files"></ul>
+        <ul class="files" id="docs" hidden></ul>
+        <button class="link" data-open="source">Mở folder tài liệu</button>
+      </div>
+      <div class="muted">Lưu vào <code id="planPath"></code><br><button class="link" id="openOut">Mở folder kết quả</button></div>
+    </section>
+    <section class="viewer" id="gallery" hidden>
+      <img id="big" alt="" hidden>
+      <div class="foot"><span id="bigName"></span><span id="bigNote"></span></div>
+      <pre id="prompt" tabindex="0" hidden></pre>
+      <div class="foot" id="copyRow" hidden><button type="button" id="copy">Chép VIDEO PROMPT</button><span id="copied" role="status"></span></div>
+      <ul class="thumbs" id="thumbs"></ul>
+    </section>
+    <section class="viewer" id="reader">
+      <div class="tabs" id="tabs" role="group" aria-label="File kế hoạch"></div>
+      <pre id="text" tabindex="0"></pre>
+      <div class="foot"><span id="textName"></span><span id="textNote"></span></div>
+    </section>
+  </div>
+  <section class="log"><h3>Nhật ký</h3><div id="log"></div></section>
+</main>
+
+<main id="settings" hidden>
+  <form id="form">
+    <div class="between"><h2>Cài đặt</h2><div class="row"><span id="saved" role="status"></span><button class="primary">Lưu cài đặt</button></div></div>
+    <section><h3>Cách chạy</h3><div class="choice" role="radiogroup" aria-label="Cách chạy">
+      <label><input type="radio" name="flow" value="review"><span>Duyệt từng bước<small>Xong mỗi bước, tool dừng lại để bạn xem, sửa hoặc thay file, rồi bấm duyệt để sang bước sau.</small></span></label>
+      <label><input type="radio" name="flow" value="auto"><span>Tự động từ bước 1 đến bước 4<small>Xong bước này tool chạy luôn bước sau, không hỏi lại. Chỉ dừng khi có lỗi, thiếu file hoặc bạn bấm Dừng.</small></span></label>
+    </div></section>
+    <section><h3>Codex, dùng gói ChatGPT</h3><div class="grid">
+      <div class="field wide"><p id="account"></p></div>
+      <div class="field"><label for="model">Model</label><select id="model"></select></div>
+      <div class="field"><label for="effort">Mức suy luận</label><select id="effort"></select><small>Càng cao càng kỹ, chậm và tốn hạn mức hơn.</small></div>
+      <div class="field"><label for="retries">Số lần tự thử lại khi lỗi mạng hoặc quá tải</label><input id="retries" type="number" min="0" max="5"></div>
+    </div></section>
+    <section><h3>Tài liệu đầu vào</h3><p class="muted">Đổi folder dự án thì các folder bên trong tự đổi theo.</p><div class="grid" id="inPaths"></div>
+      <div class="field wide"><label for="note">Ghi chú người dùng, gửi kèm ở MP01</label><textarea id="note" rows="3"></textarea></div>
+      <div class="field wide"><label for="command">Câu lệnh MP01</label><textarea id="command" rows="4"></textarea></div>
+      <div class="field wide"><label for="command2">Câu lệnh MP02</label><textarea id="command2" rows="4"></textarea><small>{ASSET_ID} được thay bằng từng ID trong ANH_KHOA_LIST.txt.</small></div>
+      <div class="field wide"><label for="command3">Câu lệnh MP03</label><textarea id="command3" rows="4"></textarea><small>{FRAME_ID} được thay bằng từng frame trong SHOT_PLAN.txt.</small></div>
+      <div class="field wide"><label for="command4">Câu lệnh MP04</label><textarea id="command4" rows="5"></textarea><small>{SHOT_ID} được thay bằng từng shot trong SHOT_PLAN.txt.</small></div>
+    </section>
+    <section><h3>Folder đầu ra từng bước</h3><div class="grid" id="outPaths"></div></section>
+  </form>
+</main>
+
+<dialog id="dialog"><form method="dialog"><h2 id="dTitle"></h2><div id="dBody"></div><div class="row end" id="dButtons"></div></form></dialog>
+<script src="/web/app.js"></script>
+</body>
+</html>
